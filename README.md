@@ -1,5 +1,5 @@
 # The bestest prototype 1 created by:
 
-- Name 1
+- Tyler Graber
 - Bradley Thornton
-- Name 3
+- Colton Mizeur
