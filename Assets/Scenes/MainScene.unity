@@ -1144,6 +1144,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1269,6 +1270,33 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a71db61ac8304e428ff76cfb5b88f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
+  target: {fileID: 0}
+  pivotHeight: 1.5
+  mouseSensitivity: 0.2
+  minPitch: -30
+  maxPitch: 75
+  startPitch: 20
+  distance: 8
+  minDistance: 2
+  maxDistance: 15
+  zoomStep: 1.5
+  zoomSmoothing: 10
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  collisionRadius: 0.25
 --- !u!1001 &351291594
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4840,7 +4868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2446dee283edc845ab2a07294af3b5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 1776348511}
 --- !u!114 &1594068381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4857,7 +4885,7 @@ MonoBehaviour:
   acceleration: 40
   deceleration: 50
   airControl: 0.5
-  cameraRelative: 0
+  cameraRelative: 1
   jumpHeight: 1.5
   coyoteTime: 0.1
   jumpBufferTime: 0.1
@@ -5441,6 +5469,22 @@ MonoBehaviour:
   eText: {fileID: 1578098295}
   endText: {fileID: 1142028014}
   pulseCooldown: 1
+  eTextFontSize: 24
+  barScreenFraction: 0.45
+  barHeight: 14
+  barYOffset: 30
+  barPadding: 2
+  drainDuration: 0.12
+  barBackgroundColor: {r: 0, g: 0, b: 0, a: 0.6}
+  barFillColor: {r: 1, g: 1, b: 1, a: 1}
+  winColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  loseColor: {r: 0.9, g: 0.25, b: 0.25, a: 1}
+  slowMoScale: 0.3
+  slowMoDuration: 0.6
+  popDuration: 0.5
+  dimAlpha: 0.65
+  titleYOffset: 90
+  buttonColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!114 &1781987204
 MonoBehaviour:
   m_ObjectHideFlags: 0
