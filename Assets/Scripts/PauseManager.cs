@@ -6,6 +6,7 @@ public class PauseManager : MonoBehaviour
 {
     [Header("UI Reference")]
     public GameObject pauseMenuUI;
+    public GameObject[] objectsToHideOnPause;
 
     [Header("Settings")]
     public KeyCode toggleKey = KeyCode.Escape;
@@ -20,6 +21,9 @@ public class PauseManager : MonoBehaviour
         {
             pauseMenuUI.SetActive(false);
         }
+
+        // Ensure hidden objects start visible when the scene loads
+        SetObjectsActive(true);
 
         // Ensure normal time and unpaused state on scene load
         Time.timeScale = 1f;
@@ -44,6 +48,7 @@ public class PauseManager : MonoBehaviour
     public void Resume()
     {
         pauseMenuUI.SetActive(false);
+        SetObjectsActive(true);
 
         // Clear UI focus so buttons don't stay stuck in the "Selected" state
         if (EventSystem.current != null)
@@ -58,27 +63,22 @@ public class PauseManager : MonoBehaviour
     public void Pause()
     {
         pauseMenuUI.SetActive(true);
+        SetObjectsActive(false);
+
         Time.timeScale = 0f; // Freeze game time
         isPaused = true;
     }
 
-    public void LoadMainMenu()
+    private void SetObjectsActive(bool state)
     {
-        // Always reset timeScale and UI focus before leaving the scene
-        Time.timeScale = 1f;
-        isPaused = false;
+        if (objectsToHideOnPause == null) return;
 
-        if (EventSystem.current != null)
+        foreach (GameObject obj in objectsToHideOnPause)
         {
-            EventSystem.current.SetSelectedGameObject(null);
+            if (obj != null)
+            {
+                obj.SetActive(state);
+            }
         }
-
-        SceneManager.LoadScene("MainMenu");
-    }
-
-    public void QuitGame()
-    {
-        Debug.Log("Quitting game...");
-        Application.Quit();
     }
 }
