@@ -18,6 +18,7 @@ public class Opponent : MonoBehaviour
     public float hitCooldown = 0.75f;
 
     public Transform player;
+    public float turnSpeed = 300f;
 
     private Rigidbody rb;
     private bool winding;
@@ -50,6 +51,13 @@ public class Opponent : MonoBehaviour
         direction.y = 0f;
         float distance = direction.magnitude;
         direction.Normalize();
+
+        //Face the player
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, lookRotation, turnSpeed * Time.fixedDeltaTime));
+        }
 
         //windup brakes then fires the lunge
         if (winding)
