@@ -40,6 +40,23 @@ public class Opponent : MonoBehaviour
         }
     }
 
+    // Called by SpawnSystem right after spawning (before Start) to make later waves faster and stronger.
+    // Mass, lunge cooldown and windup stay the same so enemies can still be knocked away and dodged.
+    public void ApplyWaveStats(float speedMult, float strengthMult, Color tint)
+    {
+        maxSpeed *= speedMult;
+        moveForce *= speedMult;
+        lungeForce *= speedMult;  // faster lunge, same timing
+        hitForce *= strengthMult; // knocks the player further
+
+        //Recolor so tougher waves are easy to spot
+        if (tint.a > 0f)
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                r.material.color = tint;
+        }
+    }
+
     void FixedUpdate()
     {
         if (player == null)

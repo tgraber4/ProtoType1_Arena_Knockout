@@ -53,6 +53,10 @@ public class HUDController : MonoBehaviour
     private int enemiesDefeated;
     private int enemiesTotal;
 
+    // Wave banner, created the first time it's shown
+    private TextMeshProUGUI waveBanner;
+    private Coroutine bannerRoutine;
+
     private void Awake()
     {
         //Initialize UI on start
@@ -202,6 +206,42 @@ public class HUDController : MonoBehaviour
             UnityEngine.Debug.LogError("HUDController: eText is not assigned in the Inspector.");
     }
 
+    // Big "WAVE X" text above center that fades in, holds, then fades out
+    public void ShowWaveBanner(string message)
+    {
+        if (endText == null || gameEnded) return;
+
+        if (waveBanner == null)
+            waveBanner = CreateLabel("WaveBanner", endText.rectTransform.parent, new Vector2(0f, 120f), 60f);
+
+        if (bannerRoutine != null)
+            StopCoroutine(bannerRoutine); // restart if a new wave starts mid-fade
+        bannerRoutine = StartCoroutine(WaveBannerRoutine(message));
+    }
+
+    private IEnumerator WaveBannerRoutine(string message)
+    {
+        const float fade = 0.3f;
+        const float hold = 1.4f;
+        waveBanner.text = message;
+
+        for (float t = 0f; t < fade; t += Time.deltaTime)
+        {
+            waveBanner.alpha = t / fade;
+            yield return null;
+        }
+        waveBanner.alpha = 1f;
+
+        yield return new WaitForSeconds(hold);
+
+        for (float t = 0f; t < fade; t += Time.deltaTime)
+        {
+            waveBanner.alpha = 1f - t / fade;
+            yield return null;
+        }
+        waveBanner.alpha = 0f;
+    }
+
     // won picks the title color; defaults to true so existing ShowEndMessage(msg) calls still compile
     public void ShowEndMessage(string message, bool won = true)
     {
@@ -213,6 +253,7 @@ public class HUDController : MonoBehaviour
         if (enemiesText != null) enemiesText.gameObject.SetActive(false);
         if (eText != null) eText.gameObject.SetActive(false);
         if (barRoot != null) barRoot.SetActive(false);
+        if (waveBanner != null) waveBanner.gameObject.SetActive(false);
 
         if (endText != null)
         {
