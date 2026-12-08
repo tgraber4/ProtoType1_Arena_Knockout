@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Debug = UnityEngine.Debug;   // always Unity's Debug, even if System.Diagnostics is also imported
+using Random = UnityEngine.Random; // always Unity's Random, even if System is also imported
 
 public class SpawnSystem : MonoBehaviour
 {
@@ -20,10 +22,15 @@ public class SpawnSystem : MonoBehaviour
     private float spawnTimer;
     private readonly List<GameObject> activeEnemies = new List<GameObject>();
 
+    private bool spawning;                       // off until GameManager starts a wave
+    private GameManager.WaveSettings currentWave; // difficulty applied to each new enemy
+
     private void Update()
     {
         // Clean up any destroyed enemies from our tracking list first
         activeEnemies.RemoveAll(enemy => enemy == null);
+
+        if (!spawning) return;
 
         // Check if we have reached the maximum enemy limit
         if (activeEnemies.Count >= maxEnemies)
@@ -62,10 +69,37 @@ public class SpawnSystem : MonoBehaviour
         // Instantiate the enemy at the chosen spawn point's position and rotation
         GameObject newEnemy = Instantiate(enemyPrefab, selectedPoint.position, selectedPoint.rotation);
 
+        // Scale the new enemy to the current wave's difficulty
+        Opponent opponent = newEnemy.GetComponent<Opponent>();
+        if (opponent != null && currentWave != null)
+            opponent.ApplyWaveStats(currentWave.speedMultiplier, currentWave.strengthMultiplier, currentWave.tint);
+
         // Track the spawned enemy
         activeEnemies.Add(newEnemy);
 
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlaySound(AudioManager.Instance.spawnSound);
+    }
+
+    // Called by GameManager: wave settings override the Inspector timing/limit values
+    public void BeginWave(GameManager.WaveSettings wave)
+    {
+        currentWave = wave;
+        spawnInterval = wave.spawnInterval;
+        maxEnemies = wave.maxAlive;
+        spawnTimer = spawnInterval; // first enemy appears right away
+        spawning = true;
+    }
+
+    // Stops spawning and removes leftover enemies so the next wave starts clean
+    public void EndWave()
+    {
+        spawning = false;
+        foreach (GameObject enemy in activeEnemies)
+        {
+            if (enemy != null)
+                Destroy(enemy);
+        }
+        activeEnemies.Clear();
     }
 }
