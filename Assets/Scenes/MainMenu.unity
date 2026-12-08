@@ -3696,7 +3696,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd83d8394f4629f43b0973b854f9238b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
-  sceneToLoad: TylerScene
+  sceneToLoad: MainScene
 --- !u!1 &1722123433
 GameObject:
   m_ObjectHideFlags: 0
