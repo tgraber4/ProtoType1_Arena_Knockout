@@ -12,6 +12,7 @@ public class KnockoutPlayerMovement : MonoBehaviour
     [Range(0f, 1f)]
     public float airControl = 0.5f;
     public bool cameraRelative = false;
+    public float turnSpeed = 360f;
 
     [Header("Jumping")]
     public float jumpHeight = 1.5f;
@@ -33,8 +34,11 @@ public class KnockoutPlayerMovement : MonoBehaviour
     public float upwardForce = 3f;
     public float pulseCooldown = 1f;
     public LayerMask pulseLayers = ~0;
+    public ParticleSystem pulseEffect;
 
     private Rigidbody rb;
+    private Animator animator;
+
     private CapsuleCollider capsule;
     private Vector2 moveInput;
     private bool jumpHeld;
@@ -49,6 +53,7 @@ public class KnockoutPlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponentInChildren<Animator>();
         capsule = GetComponent<CapsuleCollider>();
 
         //Keep the capsule upright, no physics driven rotation
@@ -82,6 +87,9 @@ public class KnockoutPlayerMovement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) x += 1f;
 
         moveInput = Vector2.ClampMagnitude(new Vector2(x, z), 1f);
+
+        if (animator != null)
+            animator.SetBool("IsMoving", moveInput.sqrMagnitude > 0.01f);
 
         //Jump input
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -149,6 +157,13 @@ public class KnockoutPlayerMovement : MonoBehaviour
 
         Vector3 inputDir = GetWorldMoveDirection();
         Vector3 targetVelocity = inputDir * maxSpeed;
+
+        //Turn to face the way we're moving
+        if (inputDir.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(inputDir);
+            rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, targetRotation, turnSpeed * Time.fixedDeltaTime));
+        }
 
         Vector3 velocity = rb.linearVelocity;
         Vector3 horizontal = new Vector3(velocity.x, 0f, velocity.z);
@@ -227,6 +242,9 @@ public class KnockoutPlayerMovement : MonoBehaviour
     {
         knockbackUntil = Time.time + stunTime;
         rb.AddForce(force, ForceMode.Impulse);
+
+        if (animator != null)
+            animator.SetTrigger("Hit");
     }
 
     //Knockback pulse
@@ -234,6 +252,18 @@ public class KnockoutPlayerMovement : MonoBehaviour
     {
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlaySound(AudioManager.Instance.pulseSound);
+
+        if (pulseEffect != null)
+        {
+            var main = pulseEffect.main;
+            main.startSpeed = pulseRadius / main.startLifetime.constant;
+            pulseEffect.Play();
+            Debug.Log("Pulse effect played, speed " + main.startSpeed.constant);
+        }
+        else
+        {
+            Debug.Log("Pulse effect is not assigned");
+        }
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position,
