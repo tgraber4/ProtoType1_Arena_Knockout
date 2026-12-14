@@ -7,6 +7,7 @@ Game Dev Final Project
 - Colton Mizeur
 
 ## Instructions
+- Open exe
 
 ## Info
 - OS: Windows
