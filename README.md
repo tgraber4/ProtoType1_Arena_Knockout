@@ -1,11 +1,25 @@
-# The bestest prototype 1 created by:
+# Over The Edge
+Game Dev Final Project
 
+## Team
 - Tyler Graber
 - Bradley Thornton
 - Colton Mizeur
 
+## Instructions
 
-Credits:
+## Info
+- OS: Windows
+- Player Controls:
+  - e: use player ability
+  - esc: pause
+  - wasd or arrow keys: movement
+  - mouse: turn camera angle
+- Game Objective: Knock enemies off platform to reach target goal of knockoffs without falling off yourself.
+- Known Issues: None
+- Known Limitations: None
+
+## Credits:
 
 - Stylized Wooden Props by Savukivi Entertainment
 [https://assetstore.unity.com/packages/3d/environments/fantasy/stylized-wooden-props-mini-pack-365736]
