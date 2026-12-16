@@ -3987,6 +3987,7 @@ GameObject:
   - component: {fileID: 367847005}
   - component: {fileID: 367847004}
   - component: {fileID: 367847003}
+  - component: {fileID: 367847007}
   m_Layer: 0
   m_Name: RotatingArm
   m_TagString: Untagged
@@ -4102,6 +4103,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 367847001}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &367847007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367847001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aca07cb55d2a6404bbc9e6402faac34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpinnerKnockback
+  knockbackSpeed: 6
+  upwardSpeed: 3
+  hitCooldown: 0.5
+  playerStunTime: 0.35
 --- !u!1001 &370581863
 PrefabInstance:
   m_ObjectHideFlags: 0
